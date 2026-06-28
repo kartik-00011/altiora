@@ -1,0 +1,5 @@
+class Config:
+    SQLALCHEMY_DATABASE_URI = "sqlite:///altiora.db"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    JWT_SECRET_KEY = "JAI_BAJRANGBALI"
