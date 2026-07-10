@@ -44,11 +44,7 @@ class Trek(db.Model):
         cascade="all, delete-orphan"
     )
 
-    bookings = db.relationship(
-        "Booking",
-        backref="trek",
-        lazy=True
-    )
+    
 
     def __repr__(self):
         return f"<Trek {self.name}>"

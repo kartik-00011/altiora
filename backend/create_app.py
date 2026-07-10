@@ -1,0 +1,28 @@
+from flask import Flask
+
+from config import Config
+from extensions import db, jwt, cors
+
+from models.user import User
+from models.trek import Trek
+from models.booking import Booking
+
+from controllers.auth_controller import auth_bp
+
+def create_app():
+
+    app = Flask(__name__)
+
+    app.config.from_object(Config)
+
+    db.init_app(app)
+    jwt.init_app(app)
+    cors.init_app(app)
+
+    app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    
+    with app.app_context():
+        db.create_all()
+        print("DATABASE CREATED")
+        
+    return app
