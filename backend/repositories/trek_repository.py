@@ -25,4 +25,8 @@ class TrekRepository:
     def delete(trek):
       db.session.delete(trek)
       db.session.commit()
+
+    @staticmethod
+    def save_changes():
+        db.session.commit()
    
