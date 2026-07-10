@@ -8,8 +8,10 @@ from models.trek import Trek
 from models.booking import Booking
 
 from controllers.auth_controller import auth_bp
+from controllers.trek_controller import trek_bp
 
 from seed.admin_seed import create_admin
+
 
 def create_app():
 
@@ -22,7 +24,12 @@ def create_app():
     cors.init_app(app)
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    app.register_blueprint(
+        trek_bp,
+        url_prefix="/api/treks"
+    )
 
+    
     with app.app_context():
         db.create_all()
         create_admin()
