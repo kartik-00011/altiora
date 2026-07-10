@@ -9,6 +9,8 @@ from models.booking import Booking
 
 from controllers.auth_controller import auth_bp
 
+from seed.admin_seed import create_admin
+
 def create_app():
 
     app = Flask(__name__)
@@ -20,9 +22,10 @@ def create_app():
     cors.init_app(app)
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
-    
+
     with app.app_context():
         db.create_all()
+        create_admin()
         print("DATABASE CREATED")
         
     return app
