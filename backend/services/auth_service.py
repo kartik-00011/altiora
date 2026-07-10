@@ -1,6 +1,7 @@
 from models.user import User
 from repositories.user_repository import UserRepository
 from security.password_hasher import PasswordHasher
+from flask_jwt_extended import create_access_token
 
 
 class AuthService:
@@ -32,3 +33,39 @@ class AuthService:
             "success": True,
             "message": "Registration Successful."
         }
+    
+    @staticmethod
+    def login(email, password):
+
+      user = UserRepository.find_by_email(email)
+
+      if not user:
+         return {
+               "success": False,
+               "message": "Invalid Email or Password"
+         }
+
+      if not PasswordHasher.verify_password(password, user.password):
+         return {
+               "success": False,
+               "message": "Invalid Email or Password"
+         }
+
+      access_token = create_access_token(
+         identity=str(user.id),
+         additional_claims={
+               "role": user.role
+         }
+      )
+
+      return {
+         "success": True,
+         "message": "Login Successful",
+         "access_token": access_token,
+         "user": {
+               "id": user.id,
+               "name": user.name,
+               "email": user.email,
+               "role": user.role
+         }
+      }
