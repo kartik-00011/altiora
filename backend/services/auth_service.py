@@ -44,12 +44,20 @@ class AuthService:
                "success": False,
                "message": "Invalid Email or Password"
          }
+      
+      if user.status != "ACTIVE":
+        return {
+            "success": False,
+            "message": "Account is inactive. Please contact the administrator."
+        }
 
       if not PasswordHasher.verify_password(password, user.password):
          return {
                "success": False,
                "message": "Invalid Email or Password"
          }
+      
+      
 
       access_token = create_access_token(
          identity=str(user.id),
@@ -69,3 +77,28 @@ class AuthService:
                "role": user.role
          }
       }
+    
+
+    @staticmethod
+    def update_profile(user_id, data):
+
+        user = UserRepository.find_by_id(user_id)
+
+        if user is None:
+            return {
+                "success": False,
+                "message": "User not found."
+            }
+
+        if "name" in data:
+            user.name = data["name"]
+
+        if "contact" in data:
+            user.contact = data["contact"]
+
+        UserRepository.update()
+
+        return {
+            "success": True,
+            "message": "Profile updated successfully."
+        }

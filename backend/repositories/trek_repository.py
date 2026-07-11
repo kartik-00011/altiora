@@ -29,4 +29,33 @@ class TrekRepository:
     @staticmethod
     def save_changes():
         db.session.commit()
+
+
+    @staticmethod
+    def search(location=None, difficulty=None):
+
+        query = Trek.query
+
+        if location:
+            query = query.filter(Trek.location.ilike(f"%{location}%"))
+
+        if difficulty:
+            query = query.filter(Trek.difficulty == difficulty)
+
+        return query.all()
+    
+
+    @staticmethod
+    def assign_staff(trek, staff_id):
+
+        trek.assigned_staff_id = staff_id
+
+        db.session.commit()
+    
+    @staticmethod
+    def get_by_staff(staff_id):
+
+        return Trek.query.filter_by(
+            assigned_staff_id=staff_id
+        ).all()
    

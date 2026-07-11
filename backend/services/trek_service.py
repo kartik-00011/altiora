@@ -151,3 +151,28 @@ class TrekService:
     
 
 
+    @staticmethod
+    def search(location=None, difficulty=None):
+
+      treks = TrekRepository.search(location, difficulty)
+
+      data = []
+
+      for trek in treks:
+
+         data.append({
+               "id": trek.id,
+               "name": trek.name,
+               "location": trek.location,
+               "difficulty": trek.difficulty,
+               "duration": trek.duration,
+               "available_slots": trek.available_slots,
+               "status": trek.status
+         })
+
+      return {
+         "success": True,
+         "treks": data
+      }
+
+

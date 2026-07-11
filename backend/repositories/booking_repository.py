@@ -22,3 +22,11 @@ class BookingRepository:
     def delete(booking):
       db.session.delete(booking)
       db.session.commit()
+
+
+    @staticmethod
+    def get_by_trek(trek_id):
+
+        return Booking.query.filter_by(
+            trek_id=trek_id
+        ).all()

@@ -3,6 +3,10 @@ from flask import Blueprint, request, jsonify
 from services.trek_service import TrekService
 from flask_jwt_extended import jwt_required, get_jwt
 
+
+from flask import request
+
+
 trek_bp = Blueprint("treks", __name__)
 
 
@@ -94,3 +98,19 @@ def delete_trek(trek_id):
         return jsonify(response), 200
 
     return jsonify(response), 404
+
+
+
+@trek_bp.route("/search", methods=["GET"])
+@jwt_required()
+def search_treks():
+
+    location = request.args.get("location")
+    difficulty = request.args.get("difficulty")
+
+    response = TrekService.search(
+        location=location,
+        difficulty=difficulty
+    )
+
+    return jsonify(response), 200
